@@ -1,0 +1,9 @@
+{
+  "total_records": 25250,
+  "clean_records": 23974,
+  "quarantined_records": 1276,
+  "quality_score_pct": 94.95,
+  "gate_threshold_pct": 95.0,
+  "gate_result": "FAIL",
+  "total_paid_clean": 9978988.56
+}

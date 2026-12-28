@@ -1,0 +1,7 @@
+check,failed_records,failure_rate_pct,status
+duplicate_claim_id,250,0.99,FAIL
+null_critical_field,230,0.91,FAIL
+orphan_member_or_provider,209,0.83,FAIL
+invalid_amount,180,0.71,FAIL
+invalid_date,120,0.48,FAIL
+invalid_diagnosis_code,60,0.24,FAIL

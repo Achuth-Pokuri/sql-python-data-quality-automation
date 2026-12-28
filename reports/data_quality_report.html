@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>Data Quality Report</title><style>
+body{font-family:Arial,sans-serif;margin:40px;color:#111827} table{border-collapse:collapse}
+td,th{border:1px solid #d1d5db;padding:8px 14px} th{background:#eff6ff}
+.kpi{display:inline-block;background:#eff6ff;border-radius:10px;padding:16px 22px;margin:6px}
+.kpi b{font-size:26px;display:block}</style></head><body>
+<h1>Healthcare Claims — Data Quality Automation Report</h1>
+<div class="kpi">Total records<b>25,250</b></div>
+<div class="kpi">Clean records<b>23,974</b></div>
+<div class="kpi">Quarantined<b>1,276</b></div>
+<div class="kpi">Quality score<b>94.95%</b></div>
+<div class="kpi">Quality gate (95.0%)<b>FAIL</b></div>
+<h2>Check results</h2><table><tr><th>Check</th><th>Failed</th><th>Rate</th><th>Status</th></tr><tr><td>duplicate_claim_id</td><td>250</td><td>0.99%</td><td>FAIL</td></tr><tr><td>null_critical_field</td><td>230</td><td>0.91%</td><td>FAIL</td></tr><tr><td>orphan_member_or_provider</td><td>209</td><td>0.83%</td><td>FAIL</td></tr><tr><td>invalid_amount</td><td>180</td><td>0.71%</td><td>FAIL</td></tr><tr><td>invalid_date</td><td>120</td><td>0.48%</td><td>FAIL</td></tr><tr><td>invalid_diagnosis_code</td><td>60</td><td>0.24%</td><td>FAIL</td></tr></table>
+<h2>Charts</h2><img src="quality_charts.png" style="max-width:100%">
+<p>Failing records are quarantined with reasons in <code>quarantine.csv</code>;
+only validated records reach <code>claims_clean.csv</code> for reporting.</p>
+</body></html>
