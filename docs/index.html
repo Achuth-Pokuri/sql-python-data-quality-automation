@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare Claims Data Quality Automation | Achuth Pokuri</title>
+<meta name="description" content="SQL and Python data quality automation project by Achuth Pokuri: 25,250 healthcare claims validated, 6 automated checks, quarantine workflow, 95% quality gate, Power BI dashboard datasets.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f3f6fb;color:#111827}
+header{background:#0f2a52;color:#fff;padding:36px 24px}
+header h1{margin:0 0 8px;font-size:30px} header p{margin:4px 0;opacity:.92}
+main{max-width:1100px;margin:24px auto;padding:0 16px 40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.kpi{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.kpi b{font-size:28px;display:block;color:#0f2a52}.kpi span{color:#6b7280;font-size:13px}
+.card{background:#fff;border-radius:12px;padding:20px;margin-top:18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #e5e7eb;padding:8px 12px;text-align:left}
+th{background:#eff6ff}.fail{color:#b91c1c;font-weight:bold}
+a{color:#2563eb}footer{text-align:center;color:#6b7280;padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>Healthcare Claims Data Quality Automation</h1>
+<p>By <b>Achuth Pokuri</b> — Data Analyst | SQL · Python · Pandas · Power BI</p>
+<p>Validating healthcare claims data before it reaches reporting: automated checks, quarantine with reasons, and a quality gate.</p>
+<p><a style="color:#93c5fd" href="https://github.com/Achuth-Pokuri/sql-python-data-quality-automation">View code on GitHub</a></p>
+</header>
+<main>
+<section class="kpis">
+<div class="kpi"><span>Total claims checked</span><b>25,250</b></div>
+<div class="kpi"><span>Clean records</span><b>23,974</b></div>
+<div class="kpi"><span>Quarantined</span><b>1,276</b></div>
+<div class="kpi"><span>Quality score</span><b>94.95%</b></div>
+<div class="kpi"><span>Quality gate (95%)</span><b style="color:#b91c1c">FAIL</b></div>
+<div class="kpi"><span>Clean paid total</span><b>$9.98M</b></div>
+</section>
+
+<div class="grid">
+<section class="card"><h2>Failed records by check</h2><canvas id="checks"></canvas></section>
+<section class="card"><h2>Clean vs quarantined</h2><canvas id="donut"></canvas></section>
+</div>
+
+<section class="card"><h2>Monthly paid amount (clean claims)</h2><canvas id="monthly"></canvas></section>
+
+<section class="card"><h2>Quality scorecard</h2>
+<table><tr><th>Check</th><th>Failed records</th><th>Failure rate</th><th>Status</th></tr>
+<tr><td>Duplicate claim ID</td><td>250</td><td>0.99%</td><td class="fail">FAIL</td></tr>
+<tr><td>Null critical field</td><td>230</td><td>0.91%</td><td class="fail">FAIL</td></tr>
+<tr><td>Orphan member / provider</td><td>209</td><td>0.83%</td><td class="fail">FAIL</td></tr>
+<tr><td>Invalid amount</td><td>180</td><td>0.71%</td><td class="fail">FAIL</td></tr>
+<tr><td>Invalid date</td><td>120</td><td>0.48%</td><td class="fail">FAIL</td></tr>
+<tr><td>Invalid diagnosis code</td><td>60</td><td>0.24%</td><td class="fail">FAIL</td></tr>
+</table></section>
+
+<section class="card"><h2>About this project</h2>
+<p>I generated 25,250 synthetic healthcare claims (no real patient data), injected realistic errors on purpose, and built a SQL + Python pipeline with 6 automated validation checks. Failing records are quarantined with exact reasons instead of being deleted, only validated data is published for reporting, and a 95% quality gate blocks bad batches. Power BI-ready fact/dimension datasets with DAX measures are included in the repository.</p>
+<p><b>Tools:</b> SQL (CTEs, window functions, anti-joins), Python, Pandas, SQLite, Matplotlib, Power BI</p>
+<p><a href="https://github.com/Achuth-Pokuri/sql-python-data-quality-automation">github.com/Achuth-Pokuri/sql-python-data-quality-automation</a></p>
+</section>
+</main>
+<footer>Achuth Pokuri · Data Analyst · Nashua, NH</footer>
+<script>
+new Chart(document.getElementById('checks'),{type:'bar',data:{labels:['Duplicates','Null fields','Orphan keys','Invalid amounts','Invalid dates','Invalid ICD-10'],datasets:[{label:'Failed records',data:[250,230,209,180,120,60],backgroundColor:'#2563eb'}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}});
+new Chart(document.getElementById('donut'),{type:'doughnut',data:{labels:['Clean','Quarantined'],datasets:[{data:[23974,1276],backgroundColor:['#059669','#dc2626']}]}});
+new Chart(document.getElementById('monthly'),{type:'line',data:{labels:['2025-01','2025-02','2025-03','2025-04','2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11'],datasets:[{label:'Paid $',data:[961669,847228,922279,910767,952240,935375,947081,870187,863102,929311,839749],borderColor:'#059669',backgroundColor:'rgba(5,150,105,.15)',fill:true,tension:.3}]}});
+</script>
+</body>
+</html>
