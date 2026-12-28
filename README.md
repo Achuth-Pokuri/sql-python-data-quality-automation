@@ -43,7 +43,7 @@ Then open `reports/data_quality_report.html` to see the summary.
 
 ## What I used
 
-SQL, Python, Pandas, SQLite, Matplotlib
+SQL, Python, Pandas, SQLite, Matplotlib, Power BI
 
 ## Folder structure
 
@@ -53,6 +53,7 @@ SQL, Python, Pandas, SQLite, Matplotlib
 - `data/` — raw and cleaned datasets
 - `reports/` — scorecard, quarantine file and HTML report
 - `tests/` — a quick test to make sure clean + quarantined records reconcile
+- `powerbi/` — Power BI-ready datasets, DAX measures and dashboard build guide
 
 ## What I learned / next steps
 
