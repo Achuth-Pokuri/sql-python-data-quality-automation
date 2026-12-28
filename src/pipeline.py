@@ -1,10 +1,6 @@
-"""SQL + Python data-quality automation pipeline.
-
-Flow: load CSVs -> SQLite -> run SQL checks -> Python rule engine ->
-quarantine failing records -> clean dataset -> quality scorecard (CSV/JSON)
--> HTML report with charts. Designed to run on a schedule (cron / Airflow /
-Azure Data Factory) and fail loudly when quality drops below threshold.
-"""
+# Data quality pipeline for healthcare claims.
+# Loads the CSVs into SQLite, runs the SQL checks, quarantines the bad
+# records with reasons, and writes a scorecard + HTML report.
 import json
 import sqlite3
 from pathlib import Path

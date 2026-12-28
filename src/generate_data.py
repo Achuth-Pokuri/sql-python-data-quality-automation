@@ -1,9 +1,6 @@
-"""Generate synthetic healthcare claims data with realistic quality issues.
-
-No real PHI is used. The dataset intentionally contains duplicates, nulls,
-invalid amounts/dates, orphan keys and invalid codes so the data-quality
-pipeline has real defects to detect, quarantine and report.
-"""
+# Generates synthetic claims data for testing.
+# I added errors on purpose (duplicates, nulls, bad amounts/dates)
+# so the quality checks have something real to catch.
 import random
 from datetime import date, timedelta
 from pathlib import Path
